@@ -1,76 +1,138 @@
-# Nemo
+<div align="center">
 
-*Native Copilot memory manager for VS Code*
+<img src="icon.png" alt="Nemo Memory logo" width="128" height="128" />
 
-[![Beta 0.3.5](https://img.shields.io/badge/beta-0.3.5-orange)](CHANGELOG.md)
+# Nemo Memory
+
+**Native Copilot memory manager for VS Code and Cursor**
+
+Manage GitHub Copilot memories, team-shared Git context, and project markdown from a single sidebar — without leaving your editor.
+
+[![Install from Marketplace](https://img.shields.io/badge/Install-Marketplace-blue?logo=visualstudiocode)](https://marketplace.visualstudio.com/items?itemName=hitoZero.nemo-memory-manager)
+[![Version](https://img.shields.io/badge/version-0.3.7-orange)](CHANGELOG.md)
 [![VS Code 1.90+](https://img.shields.io/badge/VS%20Code-1.90%2B-blue)](https://code.visualstudio.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![i18n EN / ES](https://img.shields.io/badge/i18n-EN%20%7C%20ES-lightgrey)](#languages)
-[![Copilot Chat](https://img.shields.io/badge/Copilot-Chat-purple)](#copilot-injection)
+
+</div>
 
 ---
 
-**Nemo beta 0.3.5** manages Copilot native memories plus team-shared Git context and a read-only view of project markdown you can attach to chat without moving files.
+## Install
 
-## How it works
+**Recommended — Visual Studio Marketplace**
 
-Four zones in one sidebar:
+1. Open **Extensions** in VS Code or Cursor (`Ctrl+Shift+X` / `Cmd+Shift+X`).
+2. Search for **Nemo Memory** or run **Quick Open** (`Ctrl+P` / `Cmd+P`) and paste:
 
-| Section | Copilot virtual path | On disk | Git | Editable |
-|---------|---------------------|---------|-----|----------|
-| **Project Memory** | `/memories/repo/` | `workspaceStorage/.../GitHub.copilot-chat/.../repo/` | No | Yes |
-| **Global Memory** | `/memories/` | `globalStorage/.../GitHub.copilot-chat/.../` | No | Yes |
+   ```
+   ext install hitoZero.nemo-memory-manager
+   ```
+
+3. Reload the window when prompted.
+
+[View on Visual Studio Marketplace →](https://marketplace.visualstudio.com/items?itemName=hitoZero.nemo-memory-manager)
+
+**Alternative — VSIX**
+
+Download the latest `.vsix` from [Releases](https://github.com/BlaackZero/MemoryManager/releases) or build locally with `npm run package`, then use **Extensions: Install from VSIX…**.
+
+---
+
+## Overview
+
+Nemo Memory unifies four memory zones in one tree view:
+
+| Zone | Copilot path | On disk | In Git | Editable |
+|------|--------------|---------|--------|----------|
+| **Project Memory** | `/memories/repo/` | Copilot workspace storage | No | Yes |
+| **Global Memory** | `/memories/` | Copilot global storage | No | Yes |
 | **Shared (Git)** | — | `{workspace}/.nemo/` + `.nemo.json` | Yes | Yes |
-| **External** | — | Project markdown in place (AI files + repo `.md`) | Yes (source files) | Read-only |
+| **External** | — | Project markdown in place | Yes (sources) | Read-only |
 
-Nemo reads and writes Copilot's native paths directly. Copilot Chat continues to use those files through its [memory tool](https://code.visualstudio.com/docs/copilot/agents/memory).
+Nemo reads and writes Copilot's native storage paths directly. Copilot Chat continues to use those files through its [memory tool](https://code.visualstudio.com/docs/copilot/agents/memory).
 
-**Inject into Chat** opens Copilot Chat first, then attaches via `github.copilot.chat.attachFile` when possible. Content injection is used only as fallback. **Inject folder into Chat** follows the same order for folders and multi-file attach.
+### Highlights
 
-Drag-and-drop **moves** memories between Project, Global, and Shared (Git), including into target folders.
+- **Inject into Chat** — attach memory files or folders to Copilot Chat with native attach when available
+- **Reveal in File Explorer** — jump to any memory file, folder, or zone root on disk (share, upload, or commit)
+- **Import to memory** — scan AI instruction files and project markdown into managed memory
+- **Cross-scope drag-and-drop** — move memories between Project, Global, and Shared (Git)
+- **Color and icon** — style overlays for every zone without changing Copilot files on disk
+- **Multi-root workspaces** — pick which workspace folder receives Shared (Git) writes
+
+---
 
 ## When to use each zone
 
-| You want… | Use… |
-|-----------|------|
-| Context for **this project only** (local Copilot agent) | **Project Memory** |
-| Preferences that apply in **all your projects** | **Global Memory** |
+| Goal | Use |
+|------|-----|
+| Context for **this project only** | **Project Memory** |
+| Preferences across **all projects** | **Global Memory** |
 | Team canon **committed to Git** | **Shared (Git)** → commit `.nemo/` |
-| Browse project markdown and **attach without importing** | **External** |
-| Move scattered docs into managed memory | **Import to memory** (from toolbar or External item menu) |
+| Browse markdown and **attach without importing** | **External** |
+| Consolidate scattered docs into memory | **Import to memory** |
 
-Project and Global memories stay on your machine (not in Git). Shared (Git) and External source files live in the repository.
+Project and Global memories stay local (not in Git). Shared (Git) and External source files live in the repository.
 
-In multi-root workspaces, Nemo now asks which workspace folder should receive **Shared (Git)** writes before creating or importing shared memories.
+---
 
 ## Quick start
 
-1. Install **GitHub Copilot Chat** (required for Project/Global memory paths).
-2. Open a workspace and the **Nemo** panel.
-3. Create memories under **Project Memory** — they appear in Copilot as `/memories/repo/...`.
-4. Use **External** to open or inject `AGENTS.md`, Cursor rules, and other project markdown in place.
-5. Use **Copy to Shared (Git)** when team canon should live in the repo.
+1. Install **[GitHub Copilot Chat](https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat)** (required for Project/Global memory paths).
+2. Open a workspace and open the **Nemo** panel in the activity bar.
+3. Create memories under **Project Memory** — Copilot sees them as `/memories/repo/...`.
+4. Use **External** to browse or inject `AGENTS.md`, Cursor rules, and other project markdown in place.
+5. Use **Copy to Shared (Git)** when team context should live in the repo.
 6. Use **Copy to Project memory** to pull `.nemo/` content into your local agent context.
+7. Right-click any item → **Reveal in File Explorer** to open its folder on disk.
 
-### Import to memory
+---
 
-**Import to memory** scans **AI instruction files** and **Project markdown** and copies them into Project Memory, Shared (Git), or both. External shows the same sources read-only; use **Import to memory** on an External file to copy it.
+## Commands
+
+| Command | Description |
+|---------|-------------|
+| **New memory / folder** | Create under Project, Global, or Shared (Git) |
+| **Edit memory** | Open the file in the editor |
+| **Inject into Chat** | Attach a memory file in Copilot Chat |
+| **Inject folder into Chat** | Attach all files in a folder |
+| **Reveal in File Explorer** | Show the file, folder, or zone root in the system file explorer |
+| **Copy to Project memory** | Copy Shared (Git) → `/memories/repo/` |
+| **Copy to Shared (Git)** | Copy Project or Global memory → `.nemo/` |
+| **Import to memory** | Scan and import scattered markdown |
+| **Color and icon** | Customize tree appearance (style overlays) |
+| **Open shared folder** | Quick access to the Shared (Git) root from the toolbar |
+| **Refresh** | Reload the memory tree |
+
+---
+
+## Copilot injection
+
+| Step | Behavior |
+|------|----------|
+| 1 | Open Copilot Chat (`workbench.action.chat.open`) |
+| 2 | Attach via `github.copilot.chat.attachFile` |
+| 3 | Fallback: `workbench.action.chat.attachFile` |
+| 4 | Workspace folders — `workbench.action.chat.attachFolder` |
+| 5 | Content fallback — insert memory text when attach fails |
+| 6 | Last resort — copy content to clipboard |
+
+---
 
 ## Customization
 
-Right-click any folder or file in **Project Memory**, **Global Memory**, **Shared (Git)**, or **External** → **Color and icon**:
+Right-click any folder or file → **Color and icon**:
 
 | Feature | Project Memory | Global Memory | Shared (Git) | External |
 |---------|----------------|---------------|--------------|----------|
-| Folder color & icon | Extension workspaceStorage → `.nemo-project-styles.json` | Extension globalStorage → `.nemo-global-styles.json` | `.nemo.json` → `folders` | `.nemo.json` → `external.folders` |
-| Folder display name | `folders.*.label` (project file) | `folders.*.label` (global file) | `folders.*.label` | `external.folders.*.label` |
-| File color & icon | `files` (project file) | `files` (global file) | `files` | `external.files` |
+| Folder color & icon | `.nemo-project-styles.json` | `.nemo-global-styles.json` | `.nemo.json` → `folders` | `.nemo.json` → `external.folders` |
+| Folder display name | `folders.*.label` | `folders.*.label` | `folders.*.label` | `external.folders.*.label` |
+| File color & icon | `files` | `files` | `files` | `external.files` |
 | Drag-and-drop reorder | Within scope | Within scope | Yes | No |
-| Drag-and-drop cross-scope | ↔ Global, ↔ Shared | ↔ Project, ↔ Shared | ↔ Project/Global | No |
+| Cross-scope drag | ↔ Global, ↔ Shared | ↔ Project, ↔ Shared | ↔ Project/Global | No |
 
-Pick **No color** or **Default icon** to reset custom styles. After color/icon, folders prompt for an optional display name.
-
-Styles are overlays only — Copilot memory files on disk are unchanged.
+Pick **No color** or **Default icon** to reset. Styles are overlays only — Copilot memory files on disk are unchanged.
 
 ### Roadmap
 
@@ -79,30 +141,7 @@ Styles are overlays only — Copilot memory files on disk are unchanged.
 - More icon and color choices
 - Hide sections via settings
 
-## Copilot injection
-
-| Step | Behavior |
-|------|----------|
-| 1 | Open Copilot Chat (`workbench.action.chat.open`) |
-| 2 | Attach via `github.copilot.chat.attachFile` (all local memory files) |
-| 3 | Fallback: `workbench.action.chat.attachFile` |
-| 4 | Workspace folders — attach via `workbench.action.chat.attachFolder` |
-| 5 | Content fallback — insert memory text in chat when attach fails |
-| 6 | Last resort — copy content to clipboard |
-
-## Commands
-
-| Command | What it does |
-|---------|--------------|
-| **New memory / folder** | Create under Project, Global, or Shared (Git) |
-| **Edit memory** | Open the file in the editor |
-| **Inject into Chat** | Attach a memory file in Copilot Chat |
-| **Inject folder into Chat** | Attach all files in a folder (native folder attach when possible) |
-| **Copy to Project memory** | Copy Shared (Git) → `/memories/repo/` |
-| **Copy to Shared (Git)** | Copy Project or Global memory → `.nemo/` |
-| **Import to memory** | Scan and import scattered markdown |
-| **Color and icon** | All tree items (style overlays) |
-| **Refresh** | Reload the tree |
+---
 
 ## Compatibility
 
@@ -113,23 +152,47 @@ Styles are overlays only — Copilot memory files on disk are unchanged.
 | Project / Global memory | Yes | Yes* | Limited |
 | Inject into Chat | Yes | Yes* | Clipboard fallback |
 
-Install via **Extensions: Install from VSIX…** (`nemo-context-0.3.5.vsix`).
+\* Requires GitHub Copilot Chat extension for native memory paths and attach commands.
+
+---
 
 ## Configuration
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| `nemo.sharedPath` | `.nemo` | Workspace folder for Shared (Git) memories |
+| `nemo.sharedPath` | `.nemo` | Workspace-relative folder for Shared (Git) memories |
+
+---
+
+## Languages
+
+Nemo Memory is localized in **English** and **Spanish** (UI, commands, and notifications).
+
+---
 
 ## Development
 
 ```bash
+git clone https://github.com/BlaackZero/MemoryManager.git
+cd MemoryManager
 npm install
 npm run compile
 npm run lint
 npm test
 npm run package
 ```
+
+Press **F5** in VS Code to launch the Extension Development Host.
+
+---
+
+## Links
+
+- [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=hitoZero.nemo-memory-manager)
+- [GitHub repository](https://github.com/BlaackZero/MemoryManager)
+- [Changelog](CHANGELOG.md)
+
+---
 
 ## License
 

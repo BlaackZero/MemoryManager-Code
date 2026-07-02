@@ -70,6 +70,7 @@
   "This folder has no memory files to inject.": "This folder has no memory files to inject.",
   "inject into Chat": "inject into Chat",
   "inject folder into Chat": "inject folder into Chat",
+  "reveal in File Explorer": "reveal in File Explorer",
   "Could not {0}: {1}": "Could not {0}: {1}",
   "create folder": "create folder",
   "create memory": "create memory",

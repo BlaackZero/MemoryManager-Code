@@ -1,5 +1,5 @@
 {
-  "extension.displayName": "Nemo",
+  "extension.displayName": "Nemo Memory",
   "extension.description": "Native Copilot memory manager for VS Code",
   "views.nemo.title": "Nemo",
   "views.memories.name": "Memories",
@@ -11,6 +11,7 @@
   "command.syncToCopilotRepo.title": "Copy to Project memory",
   "command.promoteToGit.title": "Copy to Shared (Git)",
   "command.openSharedFolder.title": "Open shared folder",
+  "command.revealInExplorer.title": "Reveal in File Explorer",
   "command.deleteMemory.title": "Delete memory",
   "command.deleteFolder.title": "Delete folder",
   "command.renameNode.title": "Rename",

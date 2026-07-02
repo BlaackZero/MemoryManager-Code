@@ -1,9 +1,10 @@
 {
-  "name": "nemo-context",
+  "name": "nemo-memory-manager",
   "displayName": "%extension.displayName%",
   "description": "%extension.description%",
-  "version": "0.3.5",
-  "publisher": "blaackzero",
+  "version": "0.3.7",
+  "publisher": "hitoZero",
+  "icon": "icon.png",
   "license": "MIT",
   "l10n": "./l10n",
   "repository": {
@@ -80,6 +81,11 @@
         "command": "nemo.openSharedFolder",
         "title": "%command.openSharedFolder.title%",
         "icon": "$(folder-opened)"
+      },
+      {
+        "command": "nemo.revealInExplorer",
+        "title": "%command.revealInExplorer.title%",
+        "icon": "$(file-directory)"
       },
       {
         "command": "nemo.deleteMemory",
@@ -222,8 +228,13 @@
           "group": "7_modification@4"
         },
         {
-          "command": "nemo.openSharedFolder",
-          "when": "view == nemo.memories && viewItem == sharedGitSection",
+          "command": "nemo.revealInExplorer",
+          "when": "view == nemo.memories && viewItem =~ /Memory(File|Folder)$/",
+          "group": "8_explore@1"
+        },
+        {
+          "command": "nemo.revealInExplorer",
+          "when": "view == nemo.memories && viewItem =~ /Section$/",
           "group": "8_explore@1"
         },
         {

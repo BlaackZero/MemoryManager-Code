@@ -20,6 +20,7 @@ import {
   resolveAnyNode,
   resolveFileNode,
   resolveFolderNode,
+  resolveScopeFromItem,
   resolveTreeItem,
 } from './memoryTreeProvider';
 import { ImportTarget, isMemoryFile, isMemoryFolder } from './types';
@@ -117,6 +118,44 @@ export function activate(context: vscode.ExtensionContext): void {
       const uri = vscode.Uri.file(sharedRoot);
       await vscode.commands.executeCommand('revealInExplorer', uri);
     }),
+    vscode.commands.registerCommand(
+      'nemo.revealInExplorer',
+      async (item?: MemoryTreeItem) => {
+        const resolved = resolveTreeItem(treeView, item);
+        if (!resolved?.node && !resolved?.sectionScope) {
+          void vscode.window.showWarningMessage(i18n.warning.selectTreeItem());
+          return;
+        }
+
+        try {
+          const scope = resolveScopeFromItem(resolved);
+          if (scope === 'sharedGit' && !(await ensureSharedTarget())) {
+            return;
+          }
+
+          let targetPath: string | undefined;
+          if (resolved.node) {
+            targetPath = isMemoryFile(resolved.node)
+              ? resolved.node.filePath
+              : resolved.node.absolutePath;
+          } else if (resolved.sectionScope) {
+            targetPath = await manager.ensureScopeDir(resolved.sectionScope);
+          }
+
+          if (!targetPath) {
+            void vscode.window.showWarningMessage(i18n.warning.noWorkspace());
+            return;
+          }
+
+          await vscode.commands.executeCommand(
+            'revealInExplorer',
+            vscode.Uri.file(targetPath)
+          );
+        } catch (error) {
+          showError(i18n.error.revealInExplorer(), error);
+        }
+      }
+    ),
     vscode.commands.registerCommand(
       'nemo.createFolder',
       async (item?: MemoryTreeItem) => {

@@ -126,6 +126,7 @@ export const i18n = {
     importContext: () => t('import to memory'),
     injectMemory: () => t('inject into Chat'),
     injectFolder: () => t('inject folder into Chat'),
+    revealInExplorer: () => t('reveal in File Explorer'),
     noWorkspace: () => t('No workspace folder is open.'),
     invalidSharedPath: () =>
       t('Shared path must be relative to the workspace and cannot contain "..".'),

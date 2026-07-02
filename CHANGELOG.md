@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.7] - 2026-07-02
+
+### Changed
+
+- **README** — marketplace install link, centered logo, updated command list, and clearer documentation for the Visual Studio Marketplace listing.
+
+## [0.3.6] - 2026-07-02
+
+### Added
+
+- **Reveal in File Explorer** — right-click any memory file, folder, or zone section to open its path in the system file explorer (`nemo.revealInExplorer`).
+
 ## [0.3.5] - 2026-06-19
 
 ### Fixed

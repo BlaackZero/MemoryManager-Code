@@ -70,6 +70,7 @@
   "This folder has no memory files to inject.": "Esta carpeta no tiene archivos de memoria para inyectar.",
   "inject into Chat": "inyectar en Chat",
   "inject folder into Chat": "inyectar carpeta en Chat",
+  "reveal in File Explorer": "mostrar en Explorador de archivos",
   "Could not {0}: {1}": "No se pudo {0}: {1}",
   "create folder": "crear la carpeta",
   "create memory": "crear la memoria",
